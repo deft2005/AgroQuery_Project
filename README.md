@@ -249,6 +249,9 @@ python app.py --build-answers
 - Penerjemahan pada CPU membutuhkan waktu pemrosesan tambahan.
 - Jawaban historis tidak menggantikan konsultasi dengan ahli pertanian.
 
+## Link Live Demo
+
+https://forecasts-song-acknowledge-ones.trycloudflare.com
 
 ## Developer
 
