@@ -1,0 +1,23 @@
+[project]
+name = "agroquery"
+version = "1.0.0"
+description = "Klasifikasi pertanyaan pertanian menggunakan LSTM dan GRU"
+requires-python = ">=3.10,<3.13"
+
+dependencies = [
+    "torch>=2.6,<3",
+    "pandas>=2.2,<3",
+    "numpy>=1.26,<3",
+    "scikit-learn>=1.5,<2",
+    "pyarrow>=16",
+    "matplotlib>=3.8",
+    "flask>=3,<4",
+    "gunicorn>=22,<24",
+    "transformers>=4.45,<5",
+    "sentencepiece",
+    "langdetect",
+    "huggingface-hub"
+]
+
+[tool.pdm]
+distribution = false

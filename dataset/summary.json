@@ -1,0 +1,23 @@
+{
+  "raw_rows": 1000000,
+  "unique_valid_rows": 224668,
+  "top_8_available": 189589,
+  "rows_used": 60000,
+  "split": {
+    "train": 48000,
+    "valid": 6000,
+    "test": 6000
+  },
+  "class_counts": {
+    "Plant Protection": 25777,
+    "Weather": 10760,
+    "Government Schemes": 5857,
+    "Cultural Practices": 5247,
+    "Fertilizer Use And Availability": 3922,
+    "Nutrient Management": 3900,
+    "Market Information": 3086,
+    "Varieties": 1451
+  },
+  "seed": 42,
+  "augmentation": "none"
+}

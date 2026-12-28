@@ -1,0 +1,955 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroQuery | Machine Learning</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            background: #f1f3f5;
+            color: #263238;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 230px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: #233238;
+            padding: 25px 14px;
+            color: white;
+        }
+
+        .branding {
+            padding: 0 10px 22px;
+            border-bottom: 1px solid #526068;
+        }
+
+        .branding h2 {
+            font-size: 27px;
+            margin: 0 0 6px;
+        }
+
+        .branding p {
+            font-size: 12px;
+            color: #bdc7cc;
+            margin: 0;
+        }
+
+        .navigation {
+            margin-top: 20px;
+        }
+
+        .navigation button {
+            width: 100%;
+            padding: 15px 18px;
+            border: none;
+            background: transparent;
+            color: #e5e9ec;
+            text-align: left;
+            font-size: 14px;
+            cursor: pointer;
+            margin-bottom: 7px;
+            border-radius: 3px;
+        }
+
+        .navigation button:hover,
+        .navigation button.active {
+            background: #40594d;
+            color: white;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            margin-left: 230px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            background: white;
+            border-bottom: 1px solid #e1e4e6;
+            padding: 20px 28px;
+            color: #757575;
+        }
+
+        .content {
+            max-width: 1250px;
+            margin: auto;
+            padding: 27px 28px;
+        }
+
+        h1 {
+            font-size: 25px;
+            margin: 0 0 20px;
+        }
+
+        h2 {
+            font-size: 18px;
+            margin: 0 0 15px;
+        }
+
+        h3 {
+            font-size: 15px;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #d7dcdf;
+            padding: 22px;
+            margin-bottom: 20px;
+        }
+
+        .page[hidden] {
+            display: none;
+        }
+
+        /* FORM */
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        textarea,
+        select {
+            width: 100%;
+            font-family: inherit;
+            font-size: 14px;
+            padding: 12px;
+            border: 1px solid #c6cdd0;
+            border-radius: 3px;
+            background: white;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .field {
+            margin-top: 17px;
+        }
+
+        .model-row {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 15px;
+            align-items: end;
+            margin-top: 16px;
+        }
+
+        .submit {
+            background: #32624b;
+            color: white;
+            padding: 13px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .submit:hover {
+            background: #264d3a;
+        }
+
+        .submit:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        /* RESULT */
+
+        .result-container {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #dce0e2;
+        }
+
+        .muted {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .translation {
+            background: #f0f3f4;
+            padding: 13px;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .answer {
+            line-height: 1.8;
+            margin: 15px 0;
+        }
+
+        .notice {
+            background: #faf4e5;
+            padding: 12px;
+            color: #806338;
+            line-height: 1.5;
+        }
+
+        #error {
+            color: #b53232;
+        }
+
+        /* TABLE */
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th,
+        td {
+            border: 1px solid #d9dee1;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #e8edef;
+            font-weight: bold;
+        }
+
+        tr:hover td {
+            background: #f7f9f8;
+        }
+
+        details {
+            margin: 15px 0;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 12px;
+        }
+
+        summary {
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* EVALUATION */
+
+        .charts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .charts img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 768px) {
+
+            .sidebar {
+                position: static;
+                width: 100%;
+                height: auto;
+            }
+
+            .navigation {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            .navigation button {
+                width: auto;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .content {
+                padding: 18px;
+            }
+
+            .model-row,
+            .charts {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="branding">
+            <h2>AgroQuery</h2>
+            <p>Machine Learning Project</p>
+        </div>
+
+        <div class="navigation">
+
+            <button class="active"
+                    onclick="showPage('classification', this)">
+                Klasifikasi
+            </button>
+
+            <button onclick="showPage('dataset', this)">
+                Informasi Dataset
+            </button>
+
+            <button onclick="showPage('evaluation', this)">
+                Evaluasi Model
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN -->
+
+    <div class="main">
+
+        <div class="topbar" id="breadcrumb">
+            AgroQuery / Klasifikasi
+        </div>
+
+        <main class="content">
+
+            <!-- HALAMAN KLASIFIKASI -->
+
+            <section class="page" id="classification">
+
+                <h1>Klasifikasi Pertanyaan</h1>
+
+                <div class="panel">
+
+                    <form id="predictionForm">
+
+                        <label for="question">
+                            Input pertanyaan petani
+                        </label>
+
+                        <textarea
+                            id="question"
+                            maxlength="1200"
+                            placeholder="Masukkan pertanyaan seputar pertanian..."
+                            required
+                        ></textarea>
+
+                        
+
+                        <div class="model-row">
+
+                            <div>
+
+                                <label for="model">
+                                    Model klasifikasi
+                                </label>
+
+                                <select id="model">
+
+                                    <option value="both">
+                                        LSTM dan GRU
+                                    </option>
+
+                                    <option value="LSTM">
+                                        LSTM
+                                    </option>
+
+                                    <option value="GRU">
+                                        GRU
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <button class="submit"
+                                    id="submit"
+                                    type="submit">
+                                Jalankan Prediksi
+                            </button>
+
+                        </div>
+
+                        <p id="error" role="alert"></p>
+
+                    </form>
+
+                    <div class="result-container">
+
+                        <h2>Hasil Prediksi</h2>
+
+                        <div id="output" aria-live="polite">
+
+                            <p class="muted">
+                                Belum ada hasil prediksi.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- HALAMAN DATASET -->
+
+            <section class="page" id="dataset" hidden>
+
+                <h1>Informasi Dataset</h1>
+
+                <div class="panel">
+
+                    <h2>Kisan Call Centre Transcripts</h2>
+
+                    <p>
+                        Dataset pertanyaan dan konsultasi petani
+                        pada layanan Kisan Call Centre.
+                    </p>
+
+                    {% if summary %}
+
+                    <table>
+
+                        <tr>
+                            <th>Informasi</th>
+                            <th>Jumlah</th>
+                        </tr>
+
+                        <tr>
+                            <td>Dataset asli</td>
+                            <td>{{ summary.raw_rows }}</td>
+                        </tr>
+
+                        <tr>
+                            <td>Data valid</td>
+                            <td>{{ summary.unique_valid_rows }}</td>
+                        </tr>
+
+                        <tr>
+                            <td>Data penelitian</td>
+                            <td>{{ summary.rows_used }}</td>
+                        </tr>
+
+                        <tr>
+                            <td>Training</td>
+                            <td>{{ summary.split.train }}</td>
+                        </tr>
+
+                        <tr>
+                            <td>Validation</td>
+                            <td>{{ summary.split.valid }}</td>
+                        </tr>
+
+                        <tr>
+                            <td>Testing</td>
+                            <td>{{ summary.split.test }}</td>
+                        </tr>
+
+                    </table>
+
+                    <h2>Distribusi Kategori</h2>
+
+                    <table>
+
+                        <tr>
+                            <th>No.</th>
+                            <th>Kategori</th>
+                            <th>Jumlah</th>
+                        </tr>
+
+                        {% for name, count in summary.class_counts.items() %}
+
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ name }}</td>
+                            <td>{{ count }}</td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </table>
+
+                    {% endif %}
+
+                    <a href="https://huggingface.co/datasets/Omegaindebt/Kisan_Call_Centre_Transcripts"
+                       target="_blank"
+                       rel="noopener">
+                        Lihat sumber dataset
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- HALAMAN EVALUASI -->
+
+            <section class="page" id="evaluation" hidden>
+
+                <h1>Evaluasi Model</h1>
+
+                <div class="panel">
+
+                    <h2>Perbandingan LSTM dan GRU</h2>
+
+                    {% if report %}
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <tr>
+                                <th>Model</th>
+                                <th>Accuracy</th>
+                                <th>Macro-F1</th>
+                                <th>Weighted-F1</th>
+                            </tr>
+
+                            {% for name, model in report.models.items() %}
+
+                            <tr>
+
+                                <td>{{ name }}</td>
+
+                                <td>
+                                    {{ "%.2f"|format(model.accuracy * 100) }}%
+                                </td>
+
+                                <td>
+                                    {{ "%.2f"|format(model.macro_f1 * 100) }}%
+                                </td>
+
+                                <td>
+                                    {{ "%.2f"|format(model.weighted_f1 * 100) }}%
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </table>
+
+                    </div>
+
+                    <p>
+                        Model terpilih berdasarkan validasi:
+                        <strong>{{ report.recommended_model }}</strong>
+                    </p>
+
+                    {% endif %}
+
+                </div>
+
+                {% if report %}
+
+                <div class="charts">
+
+                    <div class="panel">
+                        <h2>Perbandingan Model</h2>
+                        <img src="/charts/comparison.png"
+                             alt="Perbandingan model">
+                    </div>
+
+                    <div class="panel">
+                        <h2>Kurva Validasi</h2>
+                        <img src="/charts/learning_curves.png"
+                             alt="Kurva validasi">
+                    </div>
+
+                    <div class="panel">
+                        <h2>Confusion Matrix LSTM</h2>
+                        <img src="/charts/confusion_lstm.png"
+                             alt="Confusion matrix LSTM">
+                    </div>
+
+                    <div class="panel">
+                        <h2>Confusion Matrix GRU</h2>
+                        <img src="/charts/confusion_gru.png"
+                             alt="Confusion matrix GRU">
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function showPage(pageId, button) {
+
+            document.querySelectorAll(".page").forEach(page => {
+                page.hidden = true;
+            });
+
+            document.getElementById(pageId).hidden = false;
+
+            document.querySelectorAll(".navigation button")
+                .forEach(item => {
+                    item.classList.remove("active");
+                });
+
+            button.classList.add("active");
+
+            document.getElementById("breadcrumb").textContent =
+                "AgroQuery / " + button.textContent.trim();
+        }
+
+
+        function createElement(tag, text, className) {
+
+            const item = document.createElement(tag);
+
+            if (text !== undefined) {
+                item.textContent = text;
+            }
+
+            if (className) {
+                item.className = className;
+            }
+
+            return item;
+        }
+
+
+        function percentage(value) {
+            return (value * 100).toFixed(2) + "%";
+        }
+
+
+        function displayResult(data) {
+
+            const output = document.getElementById("output");
+
+            output.replaceChildren();
+
+            const detected = document.createElement("p");
+            detected.textContent =
+                "Bahasa terdeteksi: " + data.detected_language;
+            output.append(detected);
+            
+
+            if (data.translated_question) {
+
+                output.append(
+                    createElement(
+                        "p",
+                        "English: " + data.translated_question,
+                        "translation"
+                    )
+                );
+
+            } else {
+
+                output.append(
+                    createElement(
+                        "p",
+                        "Backend lama terdeteksi. Gunakan app.py terbaru untuk fitur bilingual.",
+                        "notice"
+                    )
+                );
+            }
+
+            const table = createElement("table");
+            const header = createElement("tr");
+
+            [
+                "Model",
+                "Bahasa Indonesia",
+                "English",
+                "Confidence"
+            ].forEach(text => {
+                header.append(createElement("th", text));
+            });
+
+            table.append(header);
+
+            data.results.forEach(result => {
+
+                const row = createElement("tr");
+
+                [
+                    result.model,
+                    result.category_id || "-",
+                    result.category_en || result.prediction,
+                    percentage(result.confidence)
+                ].forEach(value => {
+                    row.append(createElement("td", value));
+                });
+
+                table.append(row);
+            });
+
+            const wrapper = createElement(
+                "div", undefined, "table-container"
+            );
+
+            wrapper.append(table);
+
+            
+
+            output.append(wrapper);
+
+            data.results.forEach(result => {
+                if (result.category_local) {
+                    const row = document.createElement("p");
+                    row.textContent =
+                        result.model + " (" +
+                        data.detected_language + "): " +
+                        result.category_local;
+                    output.append(row);
+                }
+            });
+
+            
+
+            // Detail model dan pengaruh kata
+
+            data.results.forEach(result => {
+
+                const details = createElement("details");
+
+                details.append(
+                    createElement(
+                        "summary",
+                        "Detail prediksi " + result.model
+                    )
+                );
+
+                result.scores.forEach(score => {
+
+                    const label = score.category_id
+                        ? score.category_id + " / " + score.category_en
+                        : score.label;
+
+                    details.append(
+                        createElement(
+                            "p",
+                            label + ": " + percentage(score.score)
+                        )
+                    );
+                });
+
+                details.append(
+                    createElement("h3", "Pengaruh Kata")
+                );
+
+                (result.influence || []).forEach(item => {
+
+                    details.append(
+                        createElement(
+                            "p",
+                            item.word + ": " +
+                            (item.delta >= 0 ? "+" : "") +
+                            (item.delta * 100).toFixed(2) +
+                            " poin persentase"
+                        )
+                    );
+                });
+
+                output.append(details);
+            });
+
+
+            // Jawaban dari dataset
+
+            if (data.translated_question) {
+
+                output.append(
+                    createElement("h2", "Jawaban dari Dataset")
+                );
+
+                
+
+            if (data.answer) {
+
+                if (data.answer.answer_local) {
+
+                    const title = document.createElement("h3");
+                    title.textContent = data.detected_language;
+
+                    const answer = document.createElement("p");
+                    answer.textContent = data.answer.answer_local;
+
+                    output.append(title, answer);
+                }
+
+            
+
+                    output.append(
+                        createElement(
+                            "p",
+                            "Pertanyaan serupa: " +
+                            data.answer.source_question
+                        ),
+
+                        createElement(
+                            "p",
+                            "Kemiripan teks: " +
+                            percentage(data.answer.similarity),
+                            "muted"
+                        )
+                    );
+
+                    if (data.answer.answer_id) {
+
+                        output.append(
+                            createElement("h3", "Bahasa Indonesia"),
+
+                            createElement(
+                                "p",
+                                data.answer.answer_id,
+                                "answer"
+                            )
+                        );
+                    }
+
+                    if (data.answer.answer_en) {
+
+                        output.append(
+                            createElement("h3", "English"),
+
+                            createElement(
+                                "p",
+                                data.answer.answer_en,
+                                "answer"
+                            )
+                        );
+                    }
+
+                    if (data.answer.translation_error) {
+
+                        output.append(
+                            createElement("h3", "Jawaban asli dataset"),
+
+                            createElement(
+                                "p",
+                                data.answer.source_answer
+                            ),
+
+                            createElement(
+                                "p",
+                                data.answer.translation_error,
+                                "notice"
+                            )
+                        );
+                    }
+
+                    output.append(
+                        createElement(
+                            "p",
+                            "Jawaban berasal dari pertanyaan historis yang serupa pada dataset Kisan Call Centre, bukan diagnosis langsung.",
+                            "notice"
+                        )
+                    );
+
+                } else {
+
+                    output.append(
+                        createElement(
+                            "p",
+                            "Tidak ditemukan jawaban yang cukup relevan.",
+                            "notice"
+                        )
+                    );
+                }
+            }
+        }
+
+
+        document.getElementById("predictionForm")
+            .addEventListener("submit", async function(event) {
+
+                event.preventDefault();
+
+                const question =
+                    document.getElementById("question").value;
+
+                
+
+                const model =
+                    document.getElementById("model").value;
+
+                const button =
+                    document.getElementById("submit");
+
+                const error =
+                    document.getElementById("error");
+
+                button.disabled = true;
+                button.textContent = "Memproses...";
+                error.textContent = "";
+
+                try {
+
+                    const response = await fetch("/predict", {
+
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            question: question,
+                            text: question,
+                            
+                            model: model
+                        })
+
+                    });
+
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(
+                            data.error || "Prediksi gagal."
+                        );
+                    }
+
+                    displayResult(data);
+
+                } catch (err) {
+
+                    error.textContent = err.message;
+
+                } finally {
+
+                    button.disabled = false;
+
+                    button.textContent = "Jalankan Prediksi";
+                }
+            });
+
+    </script>
+
+</body>
+</html>

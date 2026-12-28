@@ -1,0 +1,424 @@
+{
+  "models": {
+    "LSTM": {
+      "loss": 0.7305884731610616,
+      "accuracy": 0.7788333333333334,
+      "macro_f1": 0.7256993700146751,
+      "weighted_f1": 0.7902910387492432,
+      "report": {
+        "Cultural Practices": {
+          "precision": 0.4959871589085072,
+          "recall": 0.5885714285714285,
+          "f1-score": 0.5383275261324042,
+          "support": 525.0
+        },
+        "Fertilizer Use And Availability": {
+          "precision": 0.5403225806451613,
+          "recall": 0.6836734693877551,
+          "f1-score": 0.6036036036036037,
+          "support": 392.0
+        },
+        "Government Schemes": {
+          "precision": 0.7769347496206374,
+          "recall": 0.8737201365187713,
+          "f1-score": 0.8224899598393575,
+          "support": 586.0
+        },
+        "Market Information": {
+          "precision": 0.8253968253968254,
+          "recall": 0.8441558441558441,
+          "f1-score": 0.8346709470304976,
+          "support": 308.0
+        },
+        "Nutrient Management": {
+          "precision": 0.43636363636363634,
+          "recall": 0.676923076923077,
+          "f1-score": 0.5306532663316583,
+          "support": 390.0
+        },
+        "Plant Protection": {
+          "precision": 0.9376498800959233,
+          "recall": 0.7583397982932506,
+          "f1-score": 0.8385159768389449,
+          "support": 2578.0
+        },
+        "Varieties": {
+          "precision": 0.5885167464114832,
+          "recall": 0.8482758620689655,
+          "f1-score": 0.6949152542372882,
+          "support": 145.0
+        },
+        "Weather": {
+          "precision": 0.9742063492063492,
+          "recall": 0.912639405204461,
+          "f1-score": 0.9424184261036468,
+          "support": 1076.0
+        },
+        "accuracy": 0.7788333333333334,
+        "macro avg": {
+          "precision": 0.6969222408310654,
+          "recall": 0.7732873776404441,
+          "f1-score": 0.7256993700146751,
+          "support": 6000.0
+        },
+        "weighted avg": {
+          "precision": 0.8171216440974319,
+          "recall": 0.7788333333333334,
+          "f1-score": 0.7902910387492432,
+          "support": 6000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          309,
+          33,
+          33,
+          13,
+          44,
+          57,
+          35,
+          1
+        ],
+        [
+          18,
+          268,
+          10,
+          5,
+          64,
+          20,
+          4,
+          3
+        ],
+        [
+          27,
+          12,
+          512,
+          17,
+          4,
+          7,
+          3,
+          4
+        ],
+        [
+          8,
+          4,
+          30,
+          260,
+          0,
+          4,
+          2,
+          0
+        ],
+        [
+          23,
+          67,
+          6,
+          1,
+          264,
+          23,
+          5,
+          1
+        ],
+        [
+          209,
+          103,
+          38,
+          12,
+          216,
+          1955,
+          32,
+          13
+        ],
+        [
+          10,
+          3,
+          1,
+          1,
+          3,
+          0,
+          123,
+          4
+        ],
+        [
+          19,
+          6,
+          29,
+          6,
+          10,
+          19,
+          5,
+          982
+        ]
+      ],
+      "selected_run": "LSTM baseline",
+      "best_val_macro_f1": 0.709369216461787,
+      "parameters": 595208,
+      "training_seconds": 10.08
+    },
+    "GRU": {
+      "loss": 0.7193186554908753,
+      "accuracy": 0.7776666666666666,
+      "macro_f1": 0.7185080466182446,
+      "weighted_f1": 0.7889940884088215,
+      "report": {
+        "Cultural Practices": {
+          "precision": 0.46841294298921415,
+          "recall": 0.579047619047619,
+          "f1-score": 0.5178875638841567,
+          "support": 525.0
+        },
+        "Fertilizer Use And Availability": {
+          "precision": 0.559748427672956,
+          "recall": 0.6811224489795918,
+          "f1-score": 0.6144994246260069,
+          "support": 392.0
+        },
+        "Government Schemes": {
+          "precision": 0.7974481658692185,
+          "recall": 0.8532423208191127,
+          "f1-score": 0.8244023083264633,
+          "support": 586.0
+        },
+        "Market Information": {
+          "precision": 0.7867867867867868,
+          "recall": 0.8506493506493507,
+          "f1-score": 0.8174726989079563,
+          "support": 308.0
+        },
+        "Nutrient Management": {
+          "precision": 0.4400715563506261,
+          "recall": 0.6307692307692307,
+          "f1-score": 0.5184404636459431,
+          "support": 390.0
+        },
+        "Plant Protection": {
+          "precision": 0.9341176470588235,
+          "recall": 0.7699767261442979,
+          "f1-score": 0.8441420369976611,
+          "support": 2578.0
+        },
+        "Varieties": {
+          "precision": 0.5565610859728507,
+          "recall": 0.8482758620689655,
+          "f1-score": 0.6721311475409836,
+          "support": 145.0
+        },
+        "Weather": {
+          "precision": 0.9702675916749257,
+          "recall": 0.9098513011152416,
+          "f1-score": 0.9390887290167865,
+          "support": 1076.0
+        },
+        "accuracy": 0.7776666666666666,
+        "macro avg": {
+          "precision": 0.6891767755469251,
+          "recall": 0.7653668574491763,
+          "f1-score": 0.7185080466182446,
+          "support": 6000.0
+        },
+        "weighted avg": {
+          "precision": 0.813244270241584,
+          "recall": 0.7776666666666666,
+          "f1-score": 0.7889940884088215,
+          "support": 6000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          304,
+          27,
+          28,
+          14,
+          47,
+          61,
+          42,
+          2
+        ],
+        [
+          25,
+          267,
+          8,
+          4,
+          62,
+          20,
+          3,
+          3
+        ],
+        [
+          25,
+          10,
+          500,
+          28,
+          4,
+          8,
+          7,
+          4
+        ],
+        [
+          11,
+          2,
+          27,
+          262,
+          0,
+          4,
+          1,
+          1
+        ],
+        [
+          34,
+          73,
+          4,
+          1,
+          246,
+          26,
+          5,
+          1
+        ],
+        [
+          220,
+          90,
+          34,
+          14,
+          190,
+          1985,
+          30,
+          15
+        ],
+        [
+          12,
+          3,
+          0,
+          2,
+          1,
+          0,
+          123,
+          4
+        ],
+        [
+          18,
+          5,
+          26,
+          8,
+          9,
+          21,
+          10,
+          979
+        ]
+      ],
+      "selected_run": "GRU baseline",
+      "best_val_macro_f1": 0.7156393825972784,
+      "parameters": 590504,
+      "training_seconds": 11.62
+    }
+  },
+  "runs": [
+    {
+      "kind": "LSTM",
+      "tag": "LSTM baseline",
+      "dropout": 0.2,
+      "lr": 0.003,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.1471505360603333,
+          "train_accuracy": 0.6218958333333333,
+          "val_loss": 0.8205437757174174,
+          "val_accuracy": 0.7451666666666666,
+          "val_macro_f1": 0.6805394079636318
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.7564690265655517,
+          "train_accuracy": 0.7658125,
+          "val_loss": 0.7516061787605286,
+          "val_accuracy": 0.7665,
+          "val_macro_f1": 0.698942525632808
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.6678563625017802,
+          "train_accuracy": 0.792,
+          "val_loss": 0.7359093033472697,
+          "val_accuracy": 0.7691666666666667,
+          "val_macro_f1": 0.709369216461787
+        }
+      ],
+      "best_val_macro_f1": 0.709369216461787,
+      "seconds": 10.08,
+      "parameters": 595208
+    },
+    {
+      "kind": "GRU",
+      "tag": "GRU baseline",
+      "dropout": 0.2,
+      "lr": 0.003,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.1307341491381326,
+          "train_accuracy": 0.6354583333333333,
+          "val_loss": 0.8148045965830485,
+          "val_accuracy": 0.7408333333333333,
+          "val_macro_f1": 0.6791099549393498
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.7545457445780436,
+          "train_accuracy": 0.7633541666666667,
+          "val_loss": 0.7491251500447591,
+          "val_accuracy": 0.7661666666666667,
+          "val_macro_f1": 0.7041470737945769
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.6624470233917237,
+          "train_accuracy": 0.79025,
+          "val_loss": 0.7267758688926697,
+          "val_accuracy": 0.7788333333333334,
+          "val_macro_f1": 0.7156393825972784
+        }
+      ],
+      "best_val_macro_f1": 0.7156393825972784,
+      "seconds": 11.62,
+      "parameters": 590504
+    },
+    {
+      "kind": "GRU",
+      "tag": "GRU tuning",
+      "dropout": 0.35,
+      "lr": 0.002,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.2711667909622193,
+          "train_accuracy": 0.5815416666666666,
+          "val_loss": 0.8688705137570699,
+          "val_accuracy": 0.7211666666666666,
+          "val_macro_f1": 0.6609629534291024
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.8272337072690328,
+          "train_accuracy": 0.74175,
+          "val_loss": 0.7856938893000285,
+          "val_accuracy": 0.7516666666666667,
+          "val_macro_f1": 0.6903813951338408
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.7323430188496908,
+          "train_accuracy": 0.7694166666666666,
+          "val_loss": 0.7473532681465149,
+          "val_accuracy": 0.7616666666666667,
+          "val_macro_f1": 0.6999209977469925
+        }
+      ],
+      "best_val_macro_f1": 0.6999209977469925,
+      "seconds": 10.86,
+      "parameters": 590504
+    }
+  ],
+  "recommended_model": "GRU",
+  "test_rows": 6000,
+  "device": "cpu"
+}
